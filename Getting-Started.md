@@ -47,7 +47,7 @@ When you run the app for the first time, it automatically:
 
 ## Adding Your API Key
 
-You need a [Serper.dev](https://serper.dev) API key to search Google. The free tier gives you **2,500 searches**.
+You need a [Serper.dev](https://serper.dev) API key to search Google. New accounts get **2,500 free queries** (one-time starter credits, no card required).
 
 ### Option A: Via the App
 

@@ -1,37 +1,37 @@
 # Architecture
 
-SERP to Prompt Writer is ~8,000 lines of C11 targeting Windows 10+ via the Win32 API. It uses no frameworks — the GUI, threading, HTTP, and NLP are all built from the ground up on top of system APIs and focused libraries.
+SERP to Prompt Writer is ~18,000 lines of C11 targeting Windows 10+ via the Win32 API. It uses no frameworks — the GUI, threading, HTTP, and NLP are all built from the ground up on top of system APIs and focused libraries.
 
 ## Module Map
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
-│                        tui.c (~8000)                        │
+│                        tui.c (~5100)                        │
 │         Win32 GUI: 5 tabs, owner-draw, dark theme           │
 ├─────────────────────┬───────────────────────────────────────┤
-│    engine.c (2300)  │          prompt.c (1600)              │
+│    engine.c (1650)  │          prompt.c (800)               │
 │  Pipeline + batch   │    4 templates, export, gap report    │
 ├─────────┬───────────┴───────────────────────────────────────┤
 │         │                  NLP Layer                        │
-│         ├── nlp.c (3600)   TF-IDF, n-grams, intent, junk   │
-│         ├── onnx_nlp.c (1600)  NER + embeddings (ONNX)     │
-│         └── nli.c (900)    BPE tokenizer + zero-shot NLI   │
+│         ├── nlp.c (2350)   TF-IDF, n-grams, intent, junk   │
+│         ├── onnx_nlp.c (1100)  NER + embeddings (ONNX)     │
+│         └── nli.c (620)    BPE tokenizer + zero-shot NLI   │
 ├─────────┴───────────────────────────────────────────────────┤
 │                     Scraping Layer                          │
 │  ├── serper.c (200)     Serper API client, pagination      │
-│  ├── scraper.c (950)    Gumbo HTML parser, extraction      │
-│  └── js_render.c (800)  Chrome DevTools Protocol / WS      │
+│  ├── scraper.c (570)    Gumbo HTML parser, extraction      │
+│  └── js_render.c (640)  Chrome DevTools Protocol / WS      │
 ├─────────────────────────────────────────────────────────────┤
 │                   Infrastructure                            │
-│  ├── database.c (1700)    SQLite WAL, sessions, URLs       │
+│  ├── database.c (1050)    SQLite WAL, sessions, URLs       │
 │  ├── threadpool.c (200)   Win32 condition-var pool          │
-│  ├── resmon.c (350)       CPU/RAM/GPU monitor, NVML        │
+│  ├── resmon.c (230)       CPU/RAM/GPU monitor, NVML        │
 │  ├── proxy.c (180)        Round-robin proxy rotation       │
 │  ├── filter.c (150)       Domain blocklist                 │
 │  ├── config.c (210)       .env parser, key rotation        │
 │  ├── utils.c (500)        HTTP, strings, user-agents       │
 │  ├── sysinfo.c (145)      Hardware detection               │
-│  └── app_log.c (115)      Ring buffer log sink             │
+│  └── app_log.c (135)      Ring buffer log sink             │
 └─────────────────────────────────────────────────────────────┘
 ```
 
